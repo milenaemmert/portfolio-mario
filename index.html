@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="titulo">Meu Portfólio - Mario</title>
+
+    <!-- Fontes do tema nerd (pixel + monoespaçada) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <!-- Conexão com o arquivo CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Conexão com o arquivo JavaScript (traduções) -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Notificação de saudação (bom dia / boa tarde / boa noite) -->
+    <div id="saudacao" class="saudacao" role="status"></div>
+
+    <!-- Apresentação -->
+    <header>
+
+        <div class="logo">
+            <img src="logo.png" alt="Logo do Mario: boné vermelho com M e bigode" data-i18n-alt="logoAlt">
+        </div>
+
+        <!-- Seletor de idioma -->
+        <div class="idiomas" role="group" aria-label="Idioma">
+            <button type="button" data-idioma="pt">PT</button>
+            <button type="button" data-idioma="en">EN</button>
+            <button type="button" data-idioma="es">ES</button>
+        </div>
+
+        <div class="foto-container">
+            <img
+                src="https://projectn.com.br/wp-content/uploads/2020/11/awards-supermario.png"
+                alt="Foto do Mario" data-i18n-alt="fotoAlt">
+        </div>
+
+        <h1 data-i18n="ola">Olá, eu sou Mario! 🍄</h1>
+
+        <p data-i18n="subtitulo">Encanador, aventureiro e herói do Reino dos Cogumelos.</p>
+
+    </header>
+
+    <!-- Carrossel de imagens -->
+    <div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Imagens dos jogos" data-i18n-label="carrosselLabel">
+
+        <div class="carrossel-trilho">
+            <img class="carrossel-slide" src="imagens/bowsersfury.avif" alt="Bowser's Fury" data-i18n-alt="slideBowser">
+            <img class="carrossel-slide" src="imagens/brothership.avif" alt="Mario & Luigi: Brothership" data-i18n-alt="slideBrothership">
+            <img class="carrossel-slide" src="imagens/kart.avif" alt="Mario Kart" data-i18n-alt="slideKart">
+            <img class="carrossel-slide" src="imagens/peach.avif" alt="Princesa Peach" data-i18n-alt="slidePeach">
+            <img class="carrossel-slide" src="imagens/yoshi.avif" alt="Yoshi" data-i18n-alt="slideYoshi">
+        </div>
+
+        <button type="button" class="carrossel-botao anterior" aria-label="Imagem anterior" data-i18n-label="anterior">&#10094;</button>
+        <button type="button" class="carrossel-botao proximo" aria-label="Próxima imagem" data-i18n-label="proximo">&#10095;</button>
+
+        <div class="carrossel-indicadores"></div>
+
+    </div>
+
+    <main>
+
+        <!-- Sobre mim -->
+        <section>
+            <h2 data-i18n="sobreTitulo">Sobre mim</h2>
+
+            <p data-i18n="sobreTexto1">
+                Sou Mario, um aventureiro apaixonado por desafios
+                e por salvar o Reino dos Cogumelos. Ao lado do meu
+                irmão Luigi, estou sempre pronto para enfrentar
+                novos obstáculos e ajudar meus amigos.
+            </p>
+
+            <p data-i18n="sobreTexto2">
+                Quando não estou em uma missão, gosto de explorar
+                novos mundos, colecionar moedas e comer cogumelos.
+            </p>
+        </section>
+
+        <!-- Habilidades -->
+        <section>
+            <h2 data-i18n="habilidadesTitulo">Minhas habilidades</h2>
+
+            <ul>
+                <li data-i18n="habilidade1">Saltos incríveis</li>
+                <li data-i18n="habilidade2">Habilidade com power-ups</li>
+                <li data-i18n="habilidade3">Pilotagem de karts</li>
+            </ul>
+        </section>
+
+        <!-- Jogos -->
+        <section>
+            <h2 data-i18n="jogosTitulo">Meus jogos</h2>
+
+            <div class="jogo">
+                <h3>Mario Kart</h3>
+
+                <p data-i18n="marioKartTexto">
+                    Um jogo de corrida emocionante contra
+                    grandes rivais e amigos.
+                </p>
+
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/Pn0MuiE7YDQ?si=HA4aZBsYk26VaiUK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+                <p class="link-centralizado">
+                    <a href="https://www.nintendo.com/pt-pt/Jogos/Super-Nintendo/Super-Mario-Kart-279580.html"
+                       target="_blank" data-i18n="verJogo">
+                        Ver jogo
+                    </a>
+                </p>
+
+            </div>
+
+            <div class="jogo">
+                <h3>Super Mario World</h3>
+
+                <p data-i18n="marioWorldTexto">
+                    Uma grande aventura pelo Reino dos
+                    Cogumelos ao lado do meu amigo Yoshi.
+                </p>
+
+                <a href="https://www.nintendo.com/"
+                   target="_blank" data-i18n="verJogo">
+                    Ver jogo
+                </a>
+            </div>
+
+        </section>
+
+        <!-- Contato -->
+        <section>
+            <h2 data-i18n="contatoTitulo">Vamos jogar?</h2>
+
+            <p data-i18n="contatoTexto">
+                Acompanhe minhas aventuras e conheça
+                mais sobre meus jogos!
+            </p>
+
+            <p>
+                <a href="mailto:mario@nintendo.com">E-mail</a>
+                |
+                <a href="https://www.linkedin.com/ana"
+                   target="_blank">LinkedIn</a>
+                |
+                <a href="https://github.com"
+                   target="_blank">GitHub</a>
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p data-i18n="rodape">© 2026 Mario - Meu Portfólio</p>
+    </footer>
+
+</body>
+</html>

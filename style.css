@@ -1,0 +1,363 @@
+/* ===== Tema dark / nerd ===== */
+:root {
+    --fundo: #0d1117;
+    --fundo-card: #161b22;
+    --fundo-card-2: #1f2630;
+    --borda: #30363d;
+    --texto: #c9d1d9;
+    --texto-suave: #8b949e;
+    --verde: #39ff14;
+    --ciano: #00e5ff;
+    --roxo: #bd93f9;
+    --rosa: #ff79c6;
+    --fonte-pixel: "Press Start 2P", "Courier New", monospace;
+    --fonte-mono: "Fira Code", "Consolas", "Courier New", monospace;
+}
+
+/* Estilo geral */
+body {
+    font-family: var(--fonte-mono);
+    background-color: var(--fundo);
+    /* Grade sutil, estilo papel quadriculado / tela de computador */
+    background-image:
+        linear-gradient(rgba(57, 255, 20, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 255, 20, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--texto);
+    line-height: 1.6;
+    margin: 0;
+}
+
+::selection {
+    background-color: var(--verde);
+    color: var(--fundo);
+}
+
+/* Cabeçalho */
+header {
+    position: relative;
+    background: linear-gradient(180deg, #010409 0%, var(--fundo-card) 100%);
+    border-bottom: 2px solid var(--verde);
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.25);
+    color: var(--texto);
+    text-align: center;
+    padding: 40px;
+}
+
+header h1 {
+    font-family: var(--fonte-pixel);
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: var(--verde);
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.7);
+}
+
+/* Prompt de terminal antes do subtítulo + cursor piscando */
+header p::before {
+    content: "> ";
+    color: var(--ciano);
+}
+
+header p::after {
+    content: "_";
+    color: var(--verde);
+    animation: piscar 1s steps(1) infinite;
+}
+
+@keyframes piscar {
+    50% { opacity: 0; }
+}
+
+/* Logo do portfólio */
+.logo {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 55px;
+    height: 55px;
+    background-color: transparent;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Container da foto */
+.foto-container {
+    width: 160px;
+    height: 160px;
+    margin: auto;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    border: 3px solid var(--ciano);
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.6);
+    background-color: var(--fundo-card-2);
+}
+
+/* Foto do Mario */
+header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    clip-path: circle(50%);
+}
+
+/* Conteúdo principal */
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Seções: cartões com cara de janela de terminal */
+section {
+    background-color: var(--fundo-card);
+    border: 1px solid var(--borda);
+    border-top: 3px solid var(--roxo);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Títulos */
+h2 {
+    font-family: var(--fonte-pixel);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ciano);
+}
+
+h2::before {
+    content: "// ";
+    color: var(--texto-suave);
+}
+
+h3 {
+    color: var(--rosa);
+}
+
+/* Listas com marcador de prompt */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+li::before {
+    content: "$ ";
+    color: var(--verde);
+    font-weight: bold;
+}
+
+/* Jogos */
+.jogo {
+    background-color: var(--fundo-card-2);
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--rosa);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+/* Links */
+a {
+    color: var(--verde);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: var(--ciano);
+    text-decoration: underline;
+    text-shadow: 0 0 6px rgba(0, 229, 255, 0.7);
+}
+
+/* Rodapé */
+footer {
+    background-color: #010409;
+    border-top: 2px solid var(--roxo);
+    color: var(--texto-suave);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+/* Seletor de idioma */
+.idiomas {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 5px;
+}
+
+.idiomas button {
+    background-color: transparent;
+    color: var(--verde);
+    border: 2px solid var(--verde);
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-family: var(--fonte-mono);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.idiomas button:hover,
+.idiomas button.ativo {
+    background-color: var(--verde);
+    color: var(--fundo);
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+}
+
+/* Carrossel de imagens */
+.carrossel {
+    position: relative;
+    max-width: 800px;
+    margin: 30px auto 0;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid var(--ciano);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+    background-color: #000;
+}
+
+.carrossel-trilho {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.carrossel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.carrossel-botao {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(13, 17, 23, 0.7);
+    color: var(--verde);
+    border: 2px solid var(--verde);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.carrossel-botao:hover {
+    background-color: var(--verde);
+    color: var(--fundo);
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.8);
+}
+
+.carrossel-botao.anterior {
+    left: 10px;
+}
+
+.carrossel-botao.proximo {
+    right: 10px;
+}
+
+.carrossel-indicadores {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.carrossel-indicadores button {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 2px solid var(--verde);
+    border-radius: 2px; /* quadradinho, estilo pixel */
+    background-color: rgba(13, 17, 23, 0.7);
+    cursor: pointer;
+}
+
+.carrossel-indicadores button.ativo {
+    background-color: var(--verde);
+    box-shadow: 0 0 8px rgba(57, 255, 20, 0.9);
+}
+
+/* Foco visível no teclado */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px dashed var(--ciano);
+    outline-offset: 3px;
+}
+
+/* Vídeo centralizado */
+iframe {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    border: 2px solid var(--borda);
+    border-radius: 6px;
+}
+
+/* Link centralizado abaixo do vídeo */
+.link-centralizado {
+    text-align: center;
+}
+
+/* Ajustes no celular */
+@media (max-width: 600px) {
+    iframe {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    header {
+        padding: 90px 20px 30px;
+    }
+
+    header h1 {
+        font-size: 1rem;
+    }
+}
+
+/* Notificação de saudação */
+.saudacao {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10;
+    background-color: var(--fundo-card);
+    color: var(--verde);
+    border: 2px solid var(--verde);
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 0 16px rgba(57, 255, 20, 0.4);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s, transform 0.4s;
+    pointer-events: none;
+}
+
+.saudacao.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
